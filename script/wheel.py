@@ -17,8 +17,8 @@ from oklch import oklch, oklch_in_gamut
 W, H = 900, 600
 CX, CY = W // 2, H // 2
 RING_R = 220          # радиус кольца
-RING_W = 3            # толщина кольца, px
-KNOB_R = 20           # радиус кружков
+RING_W = 8            # толщина кольца, px
+KNOB_R = 18           # радиус кружков
 MAIN = 0              # индекс главного кружка
 
 BLACK = (0, 0, 0)
@@ -49,6 +49,8 @@ def render_ring(L, C):
     r0 = RING_R - RING_W / 2
     r1 = RING_R + RING_W / 2
     for deg in range(360):
+        if not oklch_in_gamut(f"{L}%", f"{C}%", deg):
+            continue
         color = hue_color(deg, L, C)
         # сектор чуть шире 1° — без щелей между соседями
         a0 = math.radians(deg - 0.6)
